@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Задача Трёх Тел - Симуляция</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        overflow: hidden;
+        background: #000;
+      }
+
+      #canvas-container {
+        width: 100vw;
+        height: 100vh;
+      }
+
+      #info {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        color: white;
+        background: rgba(0, 0, 0, 0.7);
+        padding: 15px;
+        border-radius: 5px;
+        font-size: 14px;
+        z-index: 100;
+        max-width: 300px;
+      }
+
+      #info h2 {
+        margin-bottom: 10px;
+        color: #4caf50;
+      }
+
+      #info p {
+        margin: 5px 0;
+        line-height: 1.5;
+      }
+
+      .method-active {
+        color: #4caf50;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="canvas-container"></div>
+    <div id="info">
+      <h2>Задача Трёх Тел</h2>
+      <p><strong>Метод:</strong> <span id="method-name">Euler</span></p>
+      <p><strong>Время:</strong> <span id="time-display">0</span> дней</p>
+      <p><strong>Шаг:</strong> <span id="dt-display">0.01</span> дней</p>
+      <p style="margin-top: 10px; font-size: 12px; color: #aaa">
+        Используйте панель управления справа для переключения методов
+        интегрирования
+      </p>
+    </div>
+
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- dat.GUI -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/dat-gui/0.7.9/dat.gui.min.js"></script>
+    <script src="https://unpkg.com/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <!-- Основной скрипт -->
+    <script src="three-body-simulation.js"></script>
+  </body>
+</html>
