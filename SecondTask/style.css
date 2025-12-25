@@ -1,0 +1,200 @@
+/* ============================================================================
+   Стили для Цифрового Симулятора Логических Схем
+   Темная тема в стиле "Hacker/Engineering"
+   ============================================================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Courier New", "Consolas", "Monaco", monospace;
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+  color: #00ff00;
+  min-height: 100vh;
+  padding: 20px;
+  overflow-x: hidden;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 30px;
+  padding: 20px;
+  background: rgba(0, 255, 0, 0.05);
+  border: 1px solid rgba(0, 255, 0, 0.2);
+  border-radius: 8px;
+  box-shadow: 0 0 20px rgba(0, 255, 0, 0.1);
+}
+
+h1 {
+  font-size: 2.5em;
+  color: #00ff00;
+  text-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+  margin-bottom: 10px;
+  letter-spacing: 2px;
+}
+
+.subtitle {
+  color: #88ff88;
+  font-size: 1.1em;
+  opacity: 0.8;
+}
+
+.controls {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 12px 24px;
+  font-size: 1em;
+  font-family: inherit;
+  font-weight: bold;
+  border: 2px solid;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  background: transparent;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 255, 0, 0.3);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn-primary {
+  color: #00ff00;
+  border-color: #00ff00;
+}
+
+.btn-primary:hover {
+  background: rgba(0, 255, 0, 0.1);
+}
+
+.btn-secondary {
+  color: #ff6b6b;
+  border-color: #ff6b6b;
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 107, 107, 0.1);
+}
+
+.btn-accent {
+  color: #4ecdc4;
+  border-color: #4ecdc4;
+}
+
+.btn-accent:hover {
+  background: rgba(78, 205, 196, 0.1);
+}
+
+.btn-warning {
+  color: #ffd93d;
+  border-color: #ffd93d;
+}
+
+.btn-warning:hover {
+  background: rgba(255, 217, 61, 0.1);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.canvas-container {
+  background: #000000;
+  border: 2px solid #00ff00;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 0 30px rgba(0, 255, 0, 0.2),
+    inset 0 0 30px rgba(0, 255, 0, 0.05);
+  overflow: hidden;
+}
+
+#waveformCanvas {
+  display: block;
+  width: 100%;
+  height: 600px;
+  background: #000000;
+  border: 1px solid rgba(0, 255, 0, 0.3);
+}
+
+.info-panel {
+  display: flex;
+  gap: 30px;
+  justify-content: center;
+  padding: 15px;
+  background: rgba(0, 255, 0, 0.05);
+  border: 1px solid rgba(0, 255, 0, 0.2);
+  border-radius: 8px;
+  flex-wrap: wrap;
+}
+
+.info-item {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.label {
+  color: #88ff88;
+  font-weight: bold;
+}
+
+.info-item span:last-child {
+  color: #00ff00;
+  font-size: 1.2em;
+  font-weight: bold;
+  text-shadow: 0 0 5px rgba(0, 255, 0, 0.5);
+}
+
+/* Анимация для активного состояния */
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.running #status {
+  animation: pulse 1s infinite;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  h1 {
+    font-size: 1.8em;
+  }
+
+  .btn {
+    padding: 10px 20px;
+    font-size: 0.9em;
+  }
+
+  #waveformCanvas {
+    height: 400px;
+  }
+}

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Цифровой Симулятор Логических Схем</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>🔌 Цифровой Симулятор Логических Схем</h1>
+        <p class="subtitle">
+          Симулятор с визуализацией сигналов в стиле осциллографа
+        </p>
+      </header>
+
+      <div class="controls">
+        <button id="btnStart" class="btn btn-primary">▶ Запустить</button>
+        <button id="btnStop" class="btn btn-secondary">⏸ Остановить</button>
+        <button id="btnStep" class="btn btn-accent">⏭ Шаг</button>
+        <button id="btnReset" class="btn btn-warning">🔄 Сброс</button>
+      </div>
+
+      <div class="canvas-container">
+        <canvas id="waveformCanvas"></canvas>
+      </div>
+
+      <div class="info-panel">
+        <div class="info-item">
+          <span class="label">Тик:</span>
+          <span id="tickCounter">0</span>
+        </div>
+        <div class="info-item">
+          <span class="label">Статус:</span>
+          <span id="status">Остановлено</span>
+        </div>
+      </div>
+    </div>
+
+    <script src="digital-simulator.js"></script>
+  </body>
+</html>
